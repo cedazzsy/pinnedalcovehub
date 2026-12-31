@@ -10,7 +10,6 @@ static void run_ops() {
     find_longest_collatz_below();
     median_of_two_sorted_merge();
     raise_modular_power();
-    valid_palindrome_one_removal();
 }
 
 int main() {

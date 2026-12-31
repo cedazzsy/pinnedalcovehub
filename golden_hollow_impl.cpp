@@ -42,19 +42,3 @@ void raise_modular_power() {
     }
     (void)result;
 }
-
-void valid_palindrome_one_removal() {
-    std::string s = "abca";
-    auto is_pal = [&](std::size_t l, std::size_t r) {
-        while (l < r) { if (s[l] != s[r]) return false; ++l; --r; }
-        return true;
-    };
-    bool ok = true;
-    std::size_t l = 0, r = s.size() - 1;
-    while (l < r) {
-        if (s[l] != s[r]) { ok = is_pal(l + 1, r) || is_pal(l, r - 1); break; }
-        ++l;
-        --r;
-    }
-    (void)ok;
-}
