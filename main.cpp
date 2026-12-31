@@ -1,0 +1,23 @@
+#include "golden_hollow.h"
+
+extern "C" int swift_orbit();
+extern "C" void gentle_fjord();
+extern "C" void subtle_grove();
+extern "C" void prime_lantern();
+extern "C" void clever_delta();
+
+static void run_ops() {
+    find_longest_collatz_below();
+    median_of_two_sorted_merge();
+    raise_modular_power();
+    valid_palindrome_one_removal();
+}
+
+int main() {
+    run_ops();
+    gentle_fjord();
+    subtle_grove();
+    prime_lantern();
+    clever_delta();
+    return swift_orbit();
+}
