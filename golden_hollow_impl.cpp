@@ -69,3 +69,33 @@ void compute_pentagonal_pyramidal_number() {
     (void)total;
     (void)formula;
 }
+
+void transpose_square_matrix_inplace() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}, {13, 14, 15, 16}};
+    std::size_t n = m.size();
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = i + 1; j < n; ++j) std::swap(m[i][j], m[j][i]);
+    int upper_sum = 0;
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = i; j < n; ++j) upper_sum += m[i][j];
+    int result = upper_sum;
+    (void)result;
+}
+
+void compute_crc_nibble_table() {
+    unsigned int table[16];
+    for (unsigned int i = 0; i < 16u; ++i) {
+        unsigned int entry = i;
+        for (int bit = 0; bit < 4; ++bit) entry = (entry & 1u) ? (entry >> 1) ^ 0x8408u : entry >> 1;
+        table[i] = entry;
+    }
+    std::string data = "CRC";
+    unsigned int crc = 0xFFFFu;
+    for (char ch : data) {
+        unsigned int byte = static_cast<unsigned char>(ch);
+        crc = (crc >> 4) ^ table[(crc ^ byte) & 0x0Fu];
+        crc = (crc >> 4) ^ table[(crc ^ (byte >> 4)) & 0x0Fu];
+    }
+    unsigned int result = crc & 0xFFFFu;
+    (void)result;
+}

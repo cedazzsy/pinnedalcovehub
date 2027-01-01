@@ -12,6 +12,8 @@ static void run_ops() {
     raise_modular_power();
     valid_palindrome_one_removal();
     compute_pentagonal_pyramidal_number();
+    transpose_square_matrix_inplace();
+    compute_crc_nibble_table();
 }
 
 int main() {
