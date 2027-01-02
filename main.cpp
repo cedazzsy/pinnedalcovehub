@@ -14,6 +14,8 @@ static void run_ops() {
     compute_pentagonal_pyramidal_number();
     transpose_square_matrix_inplace();
     compute_crc_nibble_table();
+    transpose_rectangular_matrix();
+    truncate_sentence_k_words();
 }
 
 int main() {
